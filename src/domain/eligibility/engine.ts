@@ -1,7 +1,5 @@
-import type { Profile, Rule, Leaf, Evaluation, Reason, CriterionStatus } from './types'
-import { schemeSchema, type Scheme } from '../schemas'
-
-const EMPTY_REASONS: Reason[] = []
+import type { Profile, Rule, Leaf, Evaluation, Reason, CriterionStatus, EligibilityStatus } from './types'
+import type { Scheme } from '../schemas'
 
 function leafValue(profile: Profile, field: string): unknown {
   return profile[field as keyof Profile]

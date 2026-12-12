@@ -1,5 +1,6 @@
 import type { Profile } from '../schemas'
 
+export type { Profile }
 export type Field = keyof Profile
 
 export type CriterionStatus = 'pass' | 'fail' | 'unknown'

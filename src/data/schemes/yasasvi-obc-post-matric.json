@@ -1,0 +1,30 @@
+{
+  "id": "yasasvi-obc-post-matric",
+  "name": "PM YASASVI Post-Matric Scholarship for OBC/EBC/DNT",
+  "provider": "Ministry of Social Justice and Empowerment (Centrally Sponsored)",
+  "group": "central",
+  "summary": "Post-matric scholarship for OBC, EBC and DNT students. Group 4 explicitly covers 3-year polytechnic diploma courses. Administered via e-Grantz in Kerala.",
+  "benefit": "₹5,000/year academic allowance (Group 4) plus applicable fee components",
+  "institutionTypes": ["govt", "aided", "private"],
+  "stateScope": "india",
+  "verification": "partial",
+  "criteria": {
+    "all": [
+      { "op": "eq", "field": "category", "value": "obc", "label": "OBC / EBC / DNT category" },
+      { "op": "lte", "field": "familyIncome", "value": 250000, "label": "Family income ≤ ₹2,50,000 per year" }
+    ]
+  },
+  "documents": [
+    "OBC/EBC/DNT certificate",
+    "Income certificate",
+    "Aadhaar-linked bank account",
+    "Admission proof"
+  ],
+  "applyUrl": "https://egrantz.kerala.gov.in/",
+  "infoUrl": "https://scholarships.gov.in/public/schemeGuidelines/POST_MATRIC_OBC_GUIDELINES.pdf",
+  "academicYear": "2026-27",
+  "window": { "kind": "unknown" },
+  "lastVerified": "2026-12-12T00:00:00+05:30",
+  "sourceUrl": "https://scholarships.gov.in/",
+  "notes": "National guideline verified; Kerala application route and dates via e-Grantz are unconfirmed. Eligibility terms pass but cannot be guaranteed for Kerala diploma students — treated as Likely at most."
+}

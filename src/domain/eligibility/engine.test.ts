@@ -189,13 +189,6 @@ describe('leaf operators — unknown', () => {
   })
 
   it('unsupported operator degrades to unknown', () => {
-    const r = evaluateRule(baseProfile, {
-      op: 'eq',
-      field: 'category',
-      value: 'sc',
-      label: 'SC',
-    } as any)
-    // force default branch by using an invalid op via cast
     const bad = { op: 'bogus', field: 'category', label: 'Bogus' } as any
     const r2 = evaluateRule(baseProfile, bad)
     expect(r2.status).toBe('unknown')
@@ -295,13 +288,6 @@ describe('tree nodes', () => {
 })
 
 describe('evaluateScheme — gates', () => {
-  const scheme = (overrides: Partial<Rule> = {}): Rule =>
-    ({
-      all: [
-        { op: 'eq', field: 'category', value: 'sc', label: 'SC category' },
-        ...(overrides as any),
-      ],
-    } as any)
 
   it('not eligible when requiresAicte and aicteApproved is false', () => {
     const result = evaluateScheme(

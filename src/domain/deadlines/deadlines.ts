@@ -74,16 +74,16 @@ export function getDeadlineStatus(
     }
 
     case 'dated': {
-      const closeDate = window.closesOn
-        ? toISTDate(parseDate(window.closesOn))
-        : null
-      const openDate = window.opensOn ? toISTDate(parseDate(window.opensOn)) : null
+      const closesOn = window.closesOn
+      const opensOn = window.opensOn
+      const closeDate = closesOn ? toISTDate(parseDate(closesOn)) : null
+      const openDate = opensOn ? toISTDate(parseDate(opensOn)) : null
 
       // Not yet open
       if (openDate && today < openDate) {
         return {
           status: 'expected',
-          label: `Opens ${formatDateLabel(window.opensOn)}`,
+          label: `Opens ${formatDateLabel(opensOn!)}`,
         }
       }
 
@@ -100,13 +100,13 @@ export function getDeadlineStatus(
           return {
             status: 'closing_soon',
             daysLeft,
-            label: `Closes ${formatDateLabel(window.closesOn)}`,
+            label: `Closes ${formatDateLabel(closesOn!)}`,
           }
         }
         return {
           status: 'open',
           daysLeft,
-          label: `Closes ${formatDateLabel(window.closesOn)}`,
+          label: `Closes ${formatDateLabel(closesOn!)}`,
         }
       }
 

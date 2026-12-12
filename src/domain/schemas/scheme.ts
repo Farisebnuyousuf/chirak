@@ -1,5 +1,4 @@
 import { z } from 'zod'
-import { profileSchema } from './profile'
 
 export const schemeWindowSchema = z
   .object({

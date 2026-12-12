@@ -1,0 +1,33 @@
+{
+  "id": "depwd-post-matric-disability",
+  "name": "Post-Matric Scholarship for Students with Benchmark Disabilities (DEPwD)",
+  "provider": "Department of Empowerment of Persons with Disabilities (DEPwD), Ministry of Social Justice",
+  "group": "central",
+  "summary": "Covers Class XI to postgraduate diploma, including polytechnic diploma students. Fee reimbursement, maintenance allowance, and disability allowances.",
+  "benefit": "Fee reimbursement up to ₹1,40,000/year + misc fees up to ₹10,000/year + maintenance ₹1,200/month (hosteller) or ₹650/month (day scholar) + disability allowance + book allowance",
+  "institutionTypes": ["govt", "aided", "private"],
+  "stateScope": "india",
+  "verification": "verified",
+  "criteria": {
+    "all": [
+      { "op": "gte", "field": "disabilityPercent", "value": 40, "label": "Benchmark disability ≥ 40% (RPwD Act 2016)" },
+      { "op": "lte", "field": "familyIncome", "value": 250000, "label": "Family income ≤ ₹2,50,000 per year" },
+      { "op": "truthy", "field": "receivingOtherScholarship", "value": false, "label": "Not receiving any other scholarship" }
+    ]
+  },
+  "documents": [
+    "Disability certificate (≥ 40% under RPwD Act 2016)",
+    "UDID enrolment / consent to share UDID details",
+    "Income certificate",
+    "Fee receipts",
+    "Aadhaar-linked bank account details",
+    "Admission proof"
+  ],
+  "applyUrl": "https://scholarships.gov.in/",
+  "infoUrl": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+  "academicYear": "2026-27",
+  "window": { "kind": "dated", "opensOn": "2026-07-25T00:00:00+05:30", "closesOn": "2026-12-31T23:59:00+05:30" },
+  "lastVerified": "2026-12-12T00:00:00+05:30",
+  "sourceUrl": "https://scholarships.gov.in/",
+  "notes": "UDID consent required before NSP will accept the application. Distance/correspondence students also eligible. Max two disabled children per family."
+}

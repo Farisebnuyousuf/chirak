@@ -1,8 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { getDeadlineStatus } from './deadlines'
 
-const IST = 'Asia/Kolkata'
-
 function istDate(y: number, m: number, d: number, h = 0, min = 0) {
   return new Date(
     Date.UTC(y, m - 1, d, h, min)

@@ -1,0 +1,30 @@
+{
+  "id": "egrantz-st-post-matric",
+  "name": "ST Post-Matric Scholarship (e-Grantz)",
+  "provider": "Government of Kerala — SC/ST/OBC Departments (e-Grantz)",
+  "group": "state",
+  "summary": "Post-matric scholarship for ST students in Kerala, including polytechnic diploma students. Disbursed via DBT to Aadhaar-seeded bank accounts.",
+  "benefit": "As per e-Grantz rates — fee and maintenance components (day-scholar / hosteller)",
+  "institutionTypes": ["govt", "aided", "private"],
+  "stateScope": "kerala",
+  "verification": "verified",
+  "criteria": {
+    "all": [
+      { "op": "eq", "field": "category", "value": "st", "label": "ST category" }
+    ]
+  },
+  "documents": [
+    "Caste/community certificate",
+    "Income certificate",
+    "Aadhaar-seeded bank account",
+    "Admission proof",
+    "Institute AISHE/UDISE code"
+  ],
+  "applyUrl": "https://egrantz.kerala.gov.in/",
+  "infoUrl": "https://egrantz.kerala.gov.in/",
+  "academicYear": "2026-27",
+  "window": { "kind": "unknown" },
+  "lastVerified": "2026-12-12T00:00:00+05:30",
+  "sourceUrl": "https://egrantz.kerala.gov.in/",
+  "notes": "e-Grantz 3.0 portal. One Time Registration (OTR) with Aadhaar required. Institution must have valid AISHE/UDISE code. Deadlines announced on the e-Grantz notice board."
+}

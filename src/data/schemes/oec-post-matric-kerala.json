@@ -1,0 +1,32 @@
+{
+  "id": "oec-post-matric-kerala",
+  "name": "OEC Post-Matric Educational Assistance — Within Kerala",
+  "provider": "Government of Kerala — Backward Classes Development Department (e-Grantz)",
+  "group": "state",
+  "summary": "Post-matric educational assistance for OEC/OBC(H)/SEBC students studying within Kerala. Includes day-scholar and hosteller rates.",
+  "benefit": "As per e-Grantz rates — day-scholar / hosteller components",
+  "institutionTypes": ["govt", "aided", "private"],
+  "stateScope": "kerala",
+  "verification": "verified",
+  "criteria": {
+    "all": [
+      { "op": "in", "field": "category", "values": ["oec", "sebc", "obc"], "label": "OEC / OBC(H) / SEBC category" },
+      { "op": "lte", "field": "familyIncome", "value": 600000, "label": "Family income ≤ ₹6,00,000 per year (listed OEC communities)" },
+      { "op": "eq", "field": "institutionState", "value": "kerala", "label": "Studying in Kerala" }
+    ]
+  },
+  "documents": [
+    "Community certificate (OEC/OBC(H)/SEBC)",
+    "Income certificate",
+    "Aadhaar-seeded bank account",
+    "Admission proof",
+    "Institute AISHE/UDISE code"
+  ],
+  "applyUrl": "https://egrantz.kerala.gov.in/",
+  "infoUrl": "https://egrantz.kerala.gov.in/egrantz_uploads/a0b77c26ce26536a5338e55ca12edfd6.pdf",
+  "academicYear": "2026-27",
+  "window": { "kind": "dated", "closesOn": "2027-01-15T23:59:00+05:30" },
+  "lastVerified": "2026-12-12T00:00:00+05:30",
+  "sourceUrl": "https://egrantz.kerala.gov.in/",
+  "notes": "₹6 lakh ceiling applies to listed OEC communities (Annexure 1, G.O. Ms 10/2014/BCDD). Deadline extended to 15 January 2027. For OEC students studying inside Kerala only."
+}

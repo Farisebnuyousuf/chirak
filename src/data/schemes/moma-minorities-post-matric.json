@@ -1,0 +1,30 @@
+{
+  "id": "moma-minorities-post-matric",
+  "name": "Post-Matric Scholarship for Minorities (MoMA)",
+  "provider": "Ministry of Minority Affairs",
+  "group": "central",
+  "summary": "Post-matric scholarship for students from notified minority communities. Diploma coverage and current Kerala rates are unconfirmed.",
+  "benefit": "As per MoMA norms — verify current rates",
+  "institutionTypes": ["govt", "aided", "private"],
+  "stateScope": "india",
+  "verification": "partial",
+  "criteria": {
+    "all": [
+      { "op": "truthy", "field": "isMinority", "label": "Belongs to a notified minority community" },
+      { "op": "lte", "field": "familyIncome", "value": 200000, "label": "Family income ≤ ₹2,00,000 per year (unconfirmed)" }
+    ]
+  },
+  "documents": [
+    "Minority community certificate / declaration",
+    "Income certificate",
+    "Aadhaar-linked bank account",
+    "Admission proof"
+  ],
+  "applyUrl": "https://www.minorityaffairs.gov.in/",
+  "infoUrl": "https://www.minorityaffairs.gov.in/",
+  "academicYear": "2026-27",
+  "window": { "kind": "unknown" },
+  "lastVerified": "2026-12-12T00:00:00+05:30",
+  "sourceUrl": "https://www.minorityaffairs.gov.in/",
+  "notes": "Ministry scholarship page was unreachable during research. Diploma coverage, income ceiling, and amounts are unverified — treated as Likely at most."
+}

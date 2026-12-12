@@ -1,0 +1,34 @@
+{
+  "id": "aicte-saksham-diploma",
+  "name": "AICTE Saksham Scholarship — Technical Diploma (Specially-Abled)",
+  "provider": "All India Council for Technical Education (AICTE)",
+  "group": "central",
+  "summary": "Support for specially-abled students in technical education. All eligible applicants receive it (no quota). Diploma students in AICTE-approved institutions get ₹50,000 per year for up to 3 years (2 years for lateral entry).",
+  "benefit": "₹50,000 per year (max 3 years; 2 years for lateral entry)",
+  "institutionTypes": ["govt", "aided", "private"],
+  "requiresAicte": true,
+  "stateScope": "india",
+  "verification": "verified",
+  "criteria": {
+    "all": [
+      { "op": "gte", "field": "disabilityPercent", "value": 40, "label": "Disability ≥ 40%" },
+      { "op": "lte", "field": "familyIncome", "value": 800000, "label": "Family income ≤ ₹8,00,000 per year" },
+      { "op": "truthy", "field": "receivingOtherScholarship", "value": false, "label": "Not receiving any other scholarship" }
+    ]
+  },
+  "documents": [
+    "Disability certificate (≥ 40%)",
+    "Income certificate (state-issued)",
+    "Class 10 marksheet",
+    "Aadhaar-linked bank account details",
+    "Admission and fee receipt",
+    "Declaration of no other scholarship"
+  ],
+  "applyUrl": "https://scholarships.gov.in/",
+  "infoUrl": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2013_G.pdf",
+  "academicYear": "2026-27",
+  "window": { "kind": "dated", "opensOn": "2026-06-01T00:00:00+05:30", "closesOn": "2026-12-31T23:59:00+05:30" },
+  "lastVerified": "2026-12-12T00:00:00+05:30",
+  "sourceUrl": "https://scholarships.gov.in/",
+  "notes": "Fresh applicants: first year or second year (lateral entry). AICTE approval required. All eligible applicants receive it — no quota or merit cap."
+}
