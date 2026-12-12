@@ -1,10 +1,16 @@
+import { LinkButton } from '@/components/Button'
+import { EmptyState } from '@/components/EmptyState'
+
 export function NotFoundPage() {
   return (
-    <main className="max-w-3xl mx-auto px-4 py-12">
-      <h1 id="main-content" tabIndex={-1}>
-        Page not found
-      </h1>
-      <p className="mt-4">The page you are looking for does not exist.</p>
-    </main>
+    <div className="py-8">
+      <EmptyState
+        title="Page not found"
+        action={<LinkButton to="/">Back to Chirak</LinkButton>}
+      >
+        The page you are looking for does not exist. It may have moved, or the
+        link may be mistyped.
+      </EmptyState>
+    </div>
   )
 }

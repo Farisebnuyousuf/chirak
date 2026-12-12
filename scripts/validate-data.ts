@@ -1,15 +1,8 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { z } from 'zod'
 import { schemeSchema } from '../src/domain/schemas/scheme'
 
 const SCHEMES_DIR = join(process.cwd(), 'src/data/schemes')
-
-interface ValidationResult {
-  valid: boolean
-  schemes: any[]
-  errors: string[]
-}
 
 function loadSchemes(): { schemes: any[]; errors: string[] } {
   const errors: string[] = []
@@ -23,7 +16,7 @@ function loadSchemes(): { schemes: any[]; errors: string[] } {
     let raw: unknown
     try {
       raw = JSON.parse(readFileSync(path, 'utf-8'))
-    } catch (e) {
+    } catch {
       errors.push(`${file}: invalid JSON`)
       continue
     }

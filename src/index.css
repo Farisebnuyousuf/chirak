@@ -95,3 +95,21 @@ button, input, select, textarea { font-family: inherit; }
     scroll-behavior: auto !important;
   }
 }
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.motif {
+  height: 10px;
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 14px,
+    var(--color-accent) 14px 16px,
+    transparent 16px 26px,
+    var(--color-primary) 26px 28px
+  );
+  opacity: 0.55;
+  border-radius: 999px;
+}
