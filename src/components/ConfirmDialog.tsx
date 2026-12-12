@@ -10,6 +10,7 @@ interface ConfirmDialogProps {
   onConfirm: () => void
   onClose: () => void
   danger?: boolean
+  confirmDisabled?: boolean
 }
 
 export function ConfirmDialog({
