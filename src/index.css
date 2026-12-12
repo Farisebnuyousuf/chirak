@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  /* Design tokens — spec §6: credible but approachable */
+  --color-canvas: #faf7f0;
+  --color-surface: #ffffff;
+  --color-ink: #1b2b26;
+  --color-muted: #5c6b65;
+  --color-primary: #0f5132;
+  --color-accent: #e8a317;
+
+  --color-eligible: #0f7b4d;
+  --color-likely: #9a6700;
+  --color-not-eligible: #5c6b65;
+  --color-closed: #8a4b2a;
+
+  --font-display: var(--font-fraunces-variable);
+  --font-ui: var(--font-manrope-variable);
+
+  --radius-soft: 14px;
+  --radius-base: 10px;
+  --shadow-soft: 0 8px 24px rgba(27, 43, 38, 0.08);
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  color: var(--color-ink);
+  background-color: var(--color-canvas);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  color: var(--color-ink);
+  line-height: 1.2;
+  margin: 0 0 1rem;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.25rem; }
+
+a { color: var(--color-primary); text-underline-offset: 2px; }
+
+button, input, select, textarea { font-family: inherit; }
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  z-index: 9999;
+}
+.skip-link:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0.5rem 1rem;
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+  border-radius: var(--radius-base);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
