@@ -4,6 +4,8 @@
 
 [![CI](https://github.com/Farisebnuyousuf/chirak/actions/workflows/ci.yml/badge.svg)](https://github.com/Farisebnuyousuf/chirak/actions/workflows/ci.yml)
 [![Deploy](https://github.com/Farisebnuyousuf/chirak/actions/workflows/deploy.yml/badge.svg)](https://github.com/Farisebnuyousuf/chirak/actions/workflows/deploy.yml)
+[![Release](https://img.shields.io/github/v/release/Farisebnuyousuf/chirak)](https://github.com/Farisebnuyousuf/chirak/releases)
+[![License: MIT](https://img.shields.io/github/license/Farisebnuyousuf/chirak)](LICENSE)
 
 **Live:** https://farisebnuyousuf.github.io/chirak/
 
