@@ -94,5 +94,6 @@ describe('deadline status', () => {
       now
     )
     expect(r.status).toBe('expected')
+    expect(r.label).toBe('Opens 1 Jan 2027')
   })
 })
