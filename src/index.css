@@ -15,8 +15,9 @@
   --color-not-eligible: #5c6b65;
   --color-closed: #8a4b2a;
 
-  --font-display: var(--font-fraunces-variable);
-  --font-ui: var(--font-manrope-variable);
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-ui: 'Manrope Variable', ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', sans-serif;
 
   --radius-soft: 14px;
   --radius-base: 10px;

@@ -26,6 +26,11 @@ function productionCsp() {
 export default defineConfig({
   base: process.env.VITE_BASE || '/',
   plugins: [react(), tailwindcss(), productionCsp()],
+  build: {
+    // Keep fonts as files so the production CSP can stay font-src 'self'.
+    assetsInlineLimit: (filePath) =>
+      filePath.endsWith('.woff2') ? false : undefined,
+  },
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),
