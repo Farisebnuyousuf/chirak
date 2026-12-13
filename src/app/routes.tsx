@@ -8,18 +8,21 @@ import { TrackerPage } from '@/features/tracker/TrackerPage'
 import { AboutPage } from '@/pages/AboutPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 
-export const router = createBrowserRouter([
-  {
-    path: '/',
-    Component: Layout,
-    children: [
-      { index: true, Component: LandingPage },
-      { path: 'profile', Component: ProfileWizard },
-      { path: 'schemes', Component: ResultsPage },
-      { path: 'schemes/:id', Component: DetailPage },
-      { path: 'tracker', Component: TrackerPage },
-      { path: 'about', Component: AboutPage },
-      { path: '*', Component: NotFoundPage },
-    ],
-  },
-])
+export const router = createBrowserRouter(
+  [
+    {
+      path: '/',
+      Component: Layout,
+      children: [
+        { index: true, Component: LandingPage },
+        { path: 'profile', Component: ProfileWizard },
+        { path: 'schemes', Component: ResultsPage },
+        { path: 'schemes/:id', Component: DetailPage },
+        { path: 'tracker', Component: TrackerPage },
+        { path: 'about', Component: AboutPage },
+        { path: '*', Component: NotFoundPage },
+      ],
+    },
+  ],
+  { basename: import.meta.env.BASE_URL.replace(/\/$/, '') }
+)

@@ -5,10 +5,39 @@ function leafValue(profile: Profile, field: string): unknown {
   return profile[field as keyof Profile]
 }
 
+const enumLabels: Record<string, string> = {
+  general: 'General',
+  ews: 'EWS',
+  obc: 'OBC',
+  oec: 'OEC',
+  sebc: 'SEBC',
+  sc: 'SC',
+  st: 'ST',
+  female: 'Female',
+  male: 'Male',
+  other: 'Other',
+  undisclosed: 'prefer not to say',
+  govt: 'Government',
+  aided: 'Aided',
+  private: 'Private',
+  kerala: 'Kerala',
+  orphan: 'Orphan',
+  covid_bereaved: 'COVID-bereaved',
+  martyr_ward: "Martyr's ward",
+  critical_illness_family: 'Critical illness in family',
+}
+
 function formatValue(v: unknown): string {
-  if (typeof v === 'number') return v.toString()
+  if (typeof v === 'number') return v.toLocaleString('en-IN')
   if (typeof v === 'boolean') return v ? 'yes' : 'no'
-  return String(v)
+  const raw = String(v)
+  return enumLabels[raw] ?? raw.replace(/_/g, ' ')
+}
+
+function formatNumberForField(field: 'familyIncome' | 'disabilityPercent', v: number): string {
+  return field === 'familyIncome'
+    ? `₹${v.toLocaleString('en-IN')}`
+    : `${v}%`
 }
 
 function evaluateLeaf(profile: Profile, leaf: Leaf): {
@@ -37,23 +66,23 @@ function evaluateLeaf(profile: Profile, leaf: Leaf): {
       break
     case 'lte':
       status = (value as number) <= leaf.value ? 'pass' : 'fail'
-      detail = `you entered ₹${(value as number).toLocaleString('en-IN')}`
+      detail = `you entered ${formatNumberForField(leaf.field, value as number)}`
       break
     case 'gte':
       status = (value as number) >= leaf.value ? 'pass' : 'fail'
-      detail = `you entered ₹${(value as number).toLocaleString('en-IN')}`
+      detail = `you entered ${formatNumberForField(leaf.field, value as number)}`
       break
     case 'lt':
       status = (value as number) < leaf.value ? 'pass' : 'fail'
-      detail = `you entered ₹${(value as number).toLocaleString('en-IN')}`
+      detail = `you entered ${formatNumberForField(leaf.field, value as number)}`
       break
     case 'gt':
       status = (value as number) > leaf.value ? 'pass' : 'fail'
-      detail = `you entered ₹${(value as number).toLocaleString('en-IN')}`
+      detail = `you entered ${formatNumberForField(leaf.field, value as number)}`
       break
     case 'between':
       status = (value as number) >= leaf.min && (value as number) <= leaf.max ? 'pass' : 'fail'
-      detail = `you entered ₹${(value as number).toLocaleString('en-IN')}`
+      detail = `you entered ${formatNumberForField(leaf.field, value as number)}`
       break
     case 'truthy':
       status = value === true ? 'pass' : 'fail'

@@ -11,7 +11,7 @@ const baseScheme = {
   institutionTypes: ['govt', 'private'] as const,
   stateScope: 'india' as const,
   verification: 'verified' as const,
-  criteria: {},
+  criteria: { all: [{ op: 'eq', field: 'category', value: 'sc', label: 'SC category' }] },
   documents: ['Aadhaar'],
   applyUrl: 'https://example.gov.in/apply',
   academicYear: '2026-27',
@@ -56,6 +56,41 @@ describe('schemeSchema', () => {
       applyUrl: 'not-a-url',
     })
     expect(result.success).toBe(false)
+  })
+
+  it('rejects malformed criteria rules', () => {
+    const result = schemeSchema.safeParse({
+      ...baseScheme,
+      criteria: { all: [{ op: 'nonsense', field: 'category' }] },
+    })
+    expect(result.success).toBe(false)
+  })
+
+  it('rejects unknown profile fields in a rule', () => {
+    const result = schemeSchema.safeParse({
+      ...baseScheme,
+      criteria: { all: [{ op: 'eq', field: 'aadhaarNumber', value: 'x', label: 'Aadhaar' }] },
+    })
+    expect(result.success).toBe(false)
+  })
+
+  it('accepts nested all/any/not rules', () => {
+    const result = schemeSchema.safeParse({
+      ...baseScheme,
+      criteria: {
+        all: [
+          { op: 'eq', field: 'gender', value: 'female', label: 'Girl student' },
+          {
+            any: [
+              { op: 'lte', field: 'familyIncome', value: 800000, label: 'Income limit' },
+              { op: 'truthy', field: 'isMinority', label: 'Minority' },
+            ],
+          },
+          { not: { op: 'truthy', field: 'receivingOtherScholarship', label: 'No other scholarship' } },
+        ],
+      },
+    })
+    expect(result.success).toBe(true)
   })
 
   it('rejects future lastVerified', () => {

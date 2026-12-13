@@ -12,7 +12,7 @@
     "all": [
       { "op": "gte", "field": "disabilityPercent", "value": 40, "label": "Benchmark disability ≥ 40% (RPwD Act 2016)" },
       { "op": "lte", "field": "familyIncome", "value": 250000, "label": "Family income ≤ ₹2,50,000 per year" },
-      { "op": "truthy", "field": "receivingOtherScholarship", "value": false, "label": "Not receiving any other scholarship" }
+      { "op": "eq", "field": "receivingOtherScholarship", "value": false, "label": "Not receiving any other scholarship" }
     ]
   },
   "documents": [

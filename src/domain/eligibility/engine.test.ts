@@ -21,6 +21,52 @@ describe('leaf operators — pass', () => {
     expect(r.status).toBe('pass')
   })
 
+  it('eq compares numbers and formats them as numbers', () => {
+    const r = evaluateRule(baseProfile, {
+      op: 'eq',
+      field: 'familyIncome',
+      value: 500000,
+      label: 'Income is ₹5,00,000',
+    })
+    expect(r.status).toBe('pass')
+    expect(r.reasons[0].detail).toContain('5,00,000')
+  })
+
+  it('eq compares booleans and says yes/no', () => {
+    expect(
+      evaluateRule(baseProfile, {
+        op: 'eq',
+        field: 'receivingOtherScholarship',
+        value: false,
+        label: 'Not receiving another scholarship',
+      }).status
+    ).toBe('pass')
+    expect(
+      evaluateRule(
+        { ...baseProfile, isMinority: true },
+        { op: 'eq', field: 'isMinority', value: true, label: 'Minority' }
+      ).reasons[0].detail
+    ).toBe('you entered yes')
+  })
+
+  it('eq falls back to a readable label for unmapped values', () => {
+    const r = evaluateRule(
+      { ...baseProfile, specialCircumstance: 'none' },
+      { op: 'eq', field: 'specialCircumstance', value: 'none', label: 'None' }
+    )
+    expect(r.status).toBe('pass')
+    expect(r.reasons[0].detail).toBe('you entered none')
+  })
+
+  it('gte formats disability as a percentage, not rupees', () => {
+    const r = evaluateRule(
+      { ...baseProfile, disabilityPercent: 45 },
+      { op: 'gte', field: 'disabilityPercent', value: 40, label: 'Disability ≥ 40%' }
+    )
+    expect(r.status).toBe('pass')
+    expect(r.reasons[0].detail).toBe('you entered 45%')
+  })
+
   it('in matches one of values', () => {
     const r = evaluateRule(baseProfile, {
       op: 'in',
@@ -316,6 +362,64 @@ describe('evaluateScheme — gates', () => {
     )
     expect(result.status).toBe('not_eligible')
     expect(result.reasons.some((r) => r.label.includes('AICTE'))).toBe(true)
+  })
+
+  it('not eligible when requiresAicte and aicteApproved is false', () => {
+    const result = evaluateScheme(
+      { ...baseProfile, aicteApproved: false },
+      {
+        id: 'test',
+        name: 'Test',
+        provider: 'Test',
+        group: 'central',
+        summary: 't',
+        benefit: '₹1',
+        institutionTypes: ['govt', 'private'],
+        requiresAicte: true,
+        stateScope: 'india',
+        verification: 'verified',
+        criteria: {
+          all: [{ op: 'eq', field: 'category', value: 'sc', label: 'SC' }],
+        },
+        documents: ['Aadhaar'],
+        applyUrl: 'https://example.gov.in/apply',
+        academicYear: '2026-27',
+        window: { kind: 'unknown' },
+        lastVerified: '2026-12-12T10:00:00+05:30',
+        sourceUrl: 'https://example.gov.in/info',
+      }
+    )
+    expect(result.status).toBe('not_eligible')
+    expect(result.reasons.some((r) => r.label.includes('AICTE'))).toBe(true)
+  })
+
+  it('passes the AICTE gate when aicteApproved is true', () => {
+    const result = evaluateScheme(
+      { ...baseProfile, aicteApproved: true },
+      {
+        id: 'test',
+        name: 'Test',
+        provider: 'Test',
+        group: 'central',
+        summary: 't',
+        benefit: '₹1',
+        institutionTypes: ['govt', 'private'],
+        requiresAicte: true,
+        stateScope: 'india',
+        verification: 'verified',
+        criteria: {
+          all: [{ op: 'eq', field: 'category', value: 'sc', label: 'SC' }],
+        },
+        documents: ['Aadhaar'],
+        applyUrl: 'https://example.gov.in/apply',
+        academicYear: '2026-27',
+        window: { kind: 'unknown' },
+        lastVerified: '2026-12-12T10:00:00+05:30',
+        sourceUrl: 'https://example.gov.in/info',
+      }
+    )
+    expect(result.status).toBe('eligible')
+    expect(result.reasons.some((r) => r.label.includes('AICTE'))).toBe(false)
   })
 
   it('likely when requiresAicte and aicteApproved is undefined', () => {

@@ -3,6 +3,8 @@ import type { Profile } from '../schemas'
 export type { Profile }
 export type Field = keyof Profile
 
+export type NumericField = 'familyIncome' | 'disabilityPercent'
+
 export type CriterionStatus = 'pass' | 'fail' | 'unknown'
 
 export type EligibilityStatus = 'eligible' | 'likely' | 'not_eligible'
@@ -34,14 +36,14 @@ export interface LeafIn {
 
 export interface LeafComparison {
   op: 'lte' | 'gte' | 'lt' | 'gt'
-  field: Field
+  field: NumericField
   value: number
   label: string
 }
 
 export interface LeafBetween {
   op: 'between'
-  field: Field
+  field: NumericField
   min: number
   max: number
   label: string

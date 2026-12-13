@@ -13,7 +13,7 @@
     "all": [
       { "op": "eq", "field": "gender", "value": "female", "label": "Girl student" },
       { "op": "lte", "field": "familyIncome", "value": 800000, "label": "Family income ≤ ₹8,00,000 per year" },
-      { "op": "truthy", "field": "receivingOtherScholarship", "value": false, "label": "Not receiving any other scholarship" }
+      { "op": "eq", "field": "receivingOtherScholarship", "value": false, "label": "Not receiving any other scholarship" }
     ]
   },
   "documents": [

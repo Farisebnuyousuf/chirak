@@ -147,7 +147,7 @@ export function ResultsPage() {
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search by name or provider"
+              placeholder="Search schemes"
               className={`${inputClass} pl-9`}
             />
           </div>
