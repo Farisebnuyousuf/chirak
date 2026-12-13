@@ -19,6 +19,10 @@ checklists and official application links.
 
 No account. No backend. No analytics. Profile and tracker stay in the browser.
 
+**Studying the project?** [PROJECT_GUIDE.md](PROJECT_GUIDE.md) is a deep
+walkthrough of the architecture, eligibility engine, security model, testing
+and interview questions.
+
 ---
 
 ## The problem
@@ -87,7 +91,7 @@ e-Grantz), 4 closing soon, 6 not eligible with explicit reasons.
 | Forms | React Hook Form + Zod |
 | Unit / component | Vitest + Testing Library |
 | End-to-end | Playwright + axe-core |
-| Data | Ten JSON scheme files, Zod-validated at build and runtime |
+| Data | Ten JSON scheme files, validated by a Zod data gate in CI |
 | Hosting | GitHub Pages (static, no server) |
 
 ## Architecture
