@@ -107,6 +107,7 @@ src/
 └── app/                    Layout, routes, focus + title management
 
 scripts/validate-data.ts    CI data gate (schema, duplicates, dates)
+scripts/postbuild.mjs       GitHub Pages 404 fallback for deep links
 e2e/                        Flow, privacy, axe and screenshot specs
 ```
 
