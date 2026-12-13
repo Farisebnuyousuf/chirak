@@ -31,12 +31,12 @@ test('mobile screenshots', async ({ page }) => {
   await seedTracker(page)
 
   await page.goto('./')
-  await page.screenshot({ path: `${outputDir}/landing-mobile.png`, fullPage: true })
+  await page.screenshot({ path: `${outputDir}/landing-mobile.png` })
 
   await page.goto('schemes')
   await expect(page.getByText('Showing 10 of 10 schemes')).toBeVisible()
-  await page.screenshot({ path: `${outputDir}/matches-mobile.png`, fullPage: true })
+  await page.screenshot({ path: `${outputDir}/matches-mobile.png` })
 
   await page.goto('tracker')
-  await page.screenshot({ path: `${outputDir}/tracker-mobile.png`, fullPage: true })
+  await page.screenshot({ path: `${outputDir}/tracker-mobile.png` })
 })

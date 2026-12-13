@@ -24,7 +24,7 @@ export default defineConfig({
   ],
   webServer: {
     command:
-      'VITE_BASE=/chirak/ npm run build && VITE_BASE=/chirak/ npm run preview -- --port 4173 --strictPort',
+      'VITE_BASE=/chirak/ npm run build && VITE_BASE=/chirak/ npm run preview -- --host 127.0.0.1 --port 4173 --strictPort',
     url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
